@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Converter - PDF ↔ JPEG</title>
+  <meta name="description" content="Convert PDF to JPEG and JPEG to PDF instantly. Fast, secure, and free.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+  <div class="background-gradient"></div>
+  <div class="background-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="url(#gradient)" />
+          <path d="M10 16L14 20L22 12" stroke="white" stroke-width="2.5" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+              <stop offset="0%" stop-color="#667eea" />
+              <stop offset="100%" stop-color="#764ba2" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span>FileConvert</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" onclick="showHistory()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          History
+        </button>
+      </div>
+    </header>
+
+    <!-- Top Banner Ad -->
+    <div class="ad-container ad-top-banner">
+      <a href="https://feelnbuy.com" target="_blank" rel="noopener noreferrer">
+        <img src="/banner-ad.png" alt="FeeInBuy - Connect with Verified Local Sellers" class="ad-banner-img" width="728"
+          height="90">
+      </a>
+    </div>
+
+    <main class="main">
+      <div class="hero">
+        <h1 class="title">Convert Files Instantly</h1>
+        <p class="subtitle">Transform between multiple file formats in seconds. Fast, secure, and completely free.</p>
+      </div>
+
+      <div class="converter-card" id="uploadSection">
+        <!-- Dynamic Format Selector -->
+        <div class="conversion-selector">
+          <div class="format-group">
+            <label for="fromFormat">Convert From:</label>
+            <select id="fromFormat" class="format-select">
+              <option value="">Loading formats...</option>
+            </select>
+          </div>
+
+          <div class="conversion-arrow">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </div>
+
+          <div class="format-group">
+            <label for="toFormat">Convert To:</label>
+            <select id="toFormat" class="format-select" disabled>
+              <option value="">Select source format first</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept=".pdf" hidden>
+          <div class="upload-content">
+            <div class="upload-icon">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <h3 class="upload-title">Drop your file here</h3>
+            <p class="upload-subtitle">or click to browse</p>
+            <p class="upload-info">Maximum file size: 50MB</p>
+          </div>
+        </div>
+
+        <div class="file-info" id="fileInfo" style="display: none;">
+          <div class="file-details">
+            <div class="file-icon">📄</div>
+            <div class="file-meta">
+              <div class="file-name" id="fileName"></div>
+              <div class="file-size" id="fileSize"></div>
+            </div>
+          </div>
+          <button class="btn-icon" onclick="clearFile()" title="Remove file">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <button class="btn-primary" id="convertBtn" onclick="startConversion()" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10" />
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+          </svg>
+          Convert File
+        </button>
+      </div>
+
+      <div class="converter-card" id="processingSection" style="display: none;">
+        <div class="processing-content">
+          <div class="processing-spinner">
+            <div class="spinner"></div>
+          </div>
+          <h3 class="processing-title" id="processingTitle">Converting your file...</h3>
+          <p class="processing-message" id="processingMessage">Please wait while we process your file</p>
+
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0%</div>
+        </div>
+      </div>
+
+      <div class="converter-card success-card" id="successSection" style="display: none;">
+        <div class="success-content">
+          <div class="success-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+              <polyline points="22 4 12 14.01 9 11.01" />
+            </svg>
+          </div>
+          <h3 class="success-title">Conversion Complete!</h3>
+          <p class="success-message" id="successMessage">Your file is ready to download</p>
+
+          <div class="success-actions">
+            <button class="btn-primary" onclick="downloadFile()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Download File
+            </button>
+            <button class="btn-secondary" onclick="convertAnother()">
+              Convert Another
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="converter-card error-card" id="errorSection" style="display: none;">
+        <div class="error-content">
+          <div class="error-icon">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="12" y1="8" x2="12" y2="12" />
+              <line x1="12" y1="16" x2="12.01" y2="16" />
+            </svg>
+          </div>
+          <h3 class="error-title">Conversion Failed</h3>
+          <p class="error-message" id="errorMessage">Something went wrong. Please try again.</p>
+
+          <button class="btn-primary" onclick="convertAnother()">
+            Try Again
+          </button>
+        </div>
+      </div>
+
+      <!-- Sidebar Ad -->
+      <aside class="ad-container ad-sidebar">
+        <a href="https://feelnbuy.com" target="_blank" rel="noopener noreferrer">
+          <img src="/sidebar-ad.png" alt="FeeInBuy - Connect with Verified Local Sellers" class="ad-sidebar-img"
+            width="300" height="250">
+        </a>
+      </aside>
+
+      <div class="features">
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">Lightning Fast</h3>
+          <p class="feature-text">Convert files in seconds with our optimized processing</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🔒</div>
+          <h3 class="feature-title">Secure & Private</h3>
+          <p class="feature-text">Files are automatically deleted after 1 hour</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">🎯</div>
+          <h3 class="feature-title">High Quality</h3>
+          <p class="feature-text">Maintain image quality with 150 DPI output</p>
+        </div>
+      </div>
+
+      <!-- Bottom Banner Ad -->
+      <div class="ad-container ad-bottom-banner">
+        <a href="https://feelnbuy.com" target="_blank" rel="noopener noreferrer">
+          <img src="/banner-ad.png" alt="FeeInBuy - Connect with Verified Local Sellers" class="ad-banner-img"
+            width="728" height="90">
+        </a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2024 FileConvert. Files are deleted after 1 hour. No data is stored permanently.</p>
+    </footer>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+
+</html>
